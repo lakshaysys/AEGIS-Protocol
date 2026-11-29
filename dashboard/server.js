@@ -120,17 +120,19 @@ function shutdown(signal) {
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 
-const server = app.listen(PORT, () => {
-  console.log(`A.E.G.I.S. telemetry dashboard active on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  const server = app.listen(PORT, () => {
+    console.log(`A.E.G.I.S. telemetry dashboard active on http://localhost:${PORT}`);
+  });
 
-server.on('error', (err) => {
-  if (err.code === 'EADDRINUSE') {
-    console.error(`Port ${PORT} is already in use. Set PORT to another value.`);
-  } else {
-    console.error('Failed to start telemetry server:', err.message);
-  }
-  process.exit(1);
-});
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`Port ${PORT} is already in use. Set PORT to another value.`);
+    } else {
+      console.error('Failed to start telemetry server:', err.message);
+    }
+    process.exit(1);
+  });
+}
 
 module.exports = app;

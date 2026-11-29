@@ -98,6 +98,13 @@ Sepolia deployment.
 
 ---
 
+## 📚 Documentation
+
+* [Component summary](docs/COMPONENTS.md) — what each part does, data flow and limitations
+* [User manual](docs/USER_MANUAL.md) — installation, configuration, running, API and troubleshooting
+
+---
+
 ## 📁 Repository layout
 
 ```
@@ -109,4 +116,5 @@ mcp/                JSON-RPC 2.0 stdio MCP server
 dashboard/          Express telemetry API + UI
 scripts/            Circuit compile + contract deploy helpers
 test/               Hardhat and pytest suites
+docs/               Component summary and user manual
 ```

@@ -4,6 +4,9 @@
   "private": true,
   "description": "A.E.G.I.S. - Autonomous Encryption & Governance Infrastructure for Systems",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
