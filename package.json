@@ -1,0 +1,25 @@
+{
+  "name": "aegis-protocol",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A.E.G.I.S. - Autonomous Encryption & Governance Infrastructure for Systems",
+  "license": "MIT",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "compile:circuit": "python3 scripts/compile_circuit.py",
+    "node": "python3 orchestrator/aegis_node_scaler.py",
+    "dashboard": "node dashboard/server.js"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "circomlib": "^2.0.5",
+    "hardhat": "^2.24.0"
+  }
+}

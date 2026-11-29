@@ -3,73 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project A.E.G.I.S. | Command & Telemetry Center</title>
+    <title>Project A.E.G.I.S. | Command &amp; Telemetry Center</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
         .container { max-width: 1000px; margin: 0 auto; }
-        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; flex-wrap: wrap; gap: 8px; }
         h1 { margin: 0; font-size: 24px; color: #818cf8; }
         .badge { background: #312e81; color: #c7d2fe; padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
+        .warning { color: #fbbf24; font-size: 12px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
         .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
         .card h3 { margin-top: 0; color: #38bdf8; font-size: 18px; }
         pre { background: #0f172a; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #34d399; }
         .btn { background: #4f46e5; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
         .btn:hover { background: #4338ca; }
+        .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1>🛡️ Project A.E.G.I.S.</h1>
-            <span class="badge">Decentralized Trust & zk-ML Protocol</span>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                <span class="badge">Decentralized Trust &amp; zk-ML Protocol</span>
+                <span class="warning">Proof mode: placeholder-sha256 (not a ZK proof)</span>
+            </div>
         </header>
 
         <div class="grid">
-            <!-- Node Telemetry Card -->
             <div class="card">
                 <h3>Live Agent Telemetry</h3>
-                <p>Real-time task queue status and local ephemeral cache pruning metrics.</p>
-                <button class="btn" onclick="fetchTelemetry()">Refresh Telemetry</button>
+                <p>Task queue status and payload-pruning results from the local SQLite store.</p>
+                <div class="row">
+                    <button class="btn" onclick="fetchTelemetry()">Refresh Telemetry</button>
+                </div>
                 <pre id="telemetry-output">Loading node data...</pre>
             </div>
 
-            <!-- ZK Proof Inspector Card -->
             <div class="card">
-                <h3>MCP UI & ZK Verifier</h3>
-                <p>Inspect cryptographic proof generation and interactive Model Context Protocol UI widgets.</p>
-                <button class="btn" onclick="triggerVerification()">Simulate ZK Proof</button>
-                <div id="mcp-ui-container" style="margin-top: 12px;">
-                    <p style="color: #64748b; font-size: 13px;">Awaiting verification trigger...</p>
+                <h3>Task Simulator</h3>
+                <p>Submits a task and returns its deterministic placeholder digest. No ZK proof is generated.</p>
+                <div class="row">
+                    <button class="btn" onclick="simulateTask()">Simulate Task</button>
                 </div>
+                <pre id="simulation-output">Awaiting simulation trigger...</pre>
             </div>
         </div>
     </div>
 
     <script>
         async function fetchTelemetry() {
+            const output = document.getElementById('telemetry-output');
             try {
                 const res = await fetch('/api/v1/telemetry');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const data = await res.json();
-                document.getElementById('telemetry-output').textContent = JSON.stringify(data, null, 2);
+                output.textContent = JSON.stringify(data, null, 2);
             } catch (err) {
-                document.getElementById('telemetry-output').textContent = "System offline or server connecting...";
+                output.textContent = `Telemetry unavailable: ${err.message}`;
             }
         }
 
-        function triggerVerification() {
-            const container = document.getElementById('mcp-ui-container');
-            container.innerHTML = `
-                <div style='border: 1px solid #4f46e5; padding: 12px; border-radius: 8px; background: #0f172a;'>
-                    <h4 style='color: #818cf8; margin: 0 0 6px 0;'>🛡️ A.E.G.I.S. Verification Result</h4>
-                    <p style='margin: 4px 0;'><strong>Task ID:</strong> task_batch_001</p>
-                    <p style='margin: 4px 0;'><strong>Status:</strong> <span style='color: #34d399;'>VERIFIED & SETTLED</span></p>
-                    <p style='font-size: 11px; color: #94a3b8; margin: 4px 0 0 0;'>ZK Proof Hash: e3b0c44298fc1c149afbf4c8996fb924...</p>
-                </div>
-            `;
+        async function simulateTask() {
+            const output = document.getElementById('simulation-output');
+            try {
+                const res = await fetch('/api/v1/tasks/simulate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        task_id: `demo_${Date.now()}`,
+                        payload: { agent: 'Dashboard_Demo', action: 'execute_inference' }
+                    })
+                });
+                const data = await res.json();
+                output.textContent = JSON.stringify(data, null, 2);
+                if (res.ok) await fetchTelemetry();
+            } catch (err) {
+                output.textContent = `Simulation failed: ${err.message}`;
+            }
         }
 
-        // Auto-fetch on load
         fetchTelemetry();
     </script>
 </body>

@@ -35,6 +35,28 @@ describe("A.E.G.I.S. AgentRegistry", function () {
                 agentRegistry.connect(agent1).registerAgent("")
             ).to.be.revertedWith("Metadata URI cannot be empty");
         });
+
+        it("Should keep totalActiveAgents accurate across registration and deactivation", async function () {
+            expect(await agentRegistry.totalActiveAgents()).to.equal(0);
+            await agentRegistry.connect(agent1).registerAgent("ipfs://QmAgent1");
+            expect(await agentRegistry.totalActiveAgents()).to.equal(1);
+            await agentRegistry.connect(agent2).registerAgent("ipfs://QmAgent2");
+            expect(await agentRegistry.totalActiveAgents()).to.equal(2);
+            await agentRegistry.connect(agent1).deactivateAgent(agent1.address);
+            expect(await agentRegistry.totalActiveAgents()).to.equal(1);
+        });
+
+        it("Should allow a deactivated agent to re-register and restore reputation", async function () {
+            await agentRegistry.connect(agent1).registerAgent("ipfs://QmAgent1");
+            await agentRegistry.connect(owner).updateReputation(agent1.address, 250);
+            await agentRegistry.connect(agent1).deactivateAgent(agent1.address);
+            await agentRegistry.connect(agent1).registerAgent("ipfs://QmAgent1Again");
+
+            const agentData = await agentRegistry.getAgent(agent1.address);
+            expect(agentData.isActive).to.be.true;
+            expect(agentData.reputationScore).to.equal(100);
+            expect(await agentRegistry.totalActiveAgents()).to.equal(1);
+        });
     });
 
     describe("Reputation & Deactivation (Access Control)", function () {

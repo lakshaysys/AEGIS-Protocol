@@ -1,14 +1,11 @@
 // hardhat.config.js
 require("@nomicfoundation/hardhat-toolbox");
-require("hardhat-etherscan");
 require("dotenv").config();
 
-const SEPOLIA_RPC_URL = process.env.SEPOLIA_RPC_URL || "https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY";
-const PRIVATE_KEY = process.env.PRIVATE_KEY || "0x0000000000000000000000000000000000000000000000000000000000000000";
-const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY || "";
+const { SEPOLIA_RPC_URL, PRIVATE_KEY, ETHERSCAN_API_KEY } = process.env;
 
 /** @type import('hardhat/config').HardhatUserConfig */
-module.exports = {
+const config = {
   solidity: {
     version: "0.8.20",
     settings: {
@@ -19,6 +16,27 @@ module.exports = {
     },
   },
   networks: {
-    sepolia: {
-      url: SEPOLIA_RPC_URL,
-      accounts
+    hardhat: {},
+  },
+  paths: {
+    sources: "./contracts",
+    tests: "./test",
+    cache: "./cache",
+    artifacts: "./artifacts",
+  },
+};
+
+// Only expose Sepolia when credentials are actually present. A missing key must
+// never silently fall back to a zero-valued private key.
+if (SEPOLIA_RPC_URL && PRIVATE_KEY) {
+  config.networks.sepolia = {
+    url: SEPOLIA_RPC_URL,
+    accounts: [PRIVATE_KEY],
+  };
+}
+
+if (ETHERSCAN_API_KEY) {
+  config.etherscan = { apiKey: ETHERSCAN_API_KEY };
+}
+
+module.exports = config;

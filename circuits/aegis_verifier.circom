@@ -1,5 +1,7 @@
+// Scope: this circuit demonstrates a Poseidon commitment over agent/task/output
+// identifiers. It is NOT a zero-knowledge machine-learning inference proof.
 pragma circom 2.1.6;
-include "node_modules/circomlib/circuits/poseidon.circom";
+include "circomlib/circuits/poseidon.circom";
 
 template AegisVerifier() {
     signal input agentId;

@@ -2,9 +2,8 @@
 pragma solidity ^0.8.20;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
-import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
-contract AgentRegistry is Ownable, ReentrancyGuard {
+contract AgentRegistry is Ownable {
     struct Agent {
         address owner;
         string metadataURI;

@@ -147,3 +147,12 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# A.E.G.I.S. build/runtime artifacts
+artifacts/
+cache/
+build/
+aegis_scaled_cluster.db
+__pycache__/
+.pytest_cache/
+
