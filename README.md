@@ -1,27 +1,46 @@
-# Project A.E.G.I.S.
+<div align="center">
 
-### Autonomous Encryption & Governance Infrastructure for Systems
+# 🛡️ Project A.E.G.I.S.
+
+### **A**utonomous **E**ncryption & **G**overnance **I**nfrastructure for **S**ystems
+
+*Where autonomous agents earn trust — not just assume it.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Network: EVM / L2](https://img.shields.io/badge/Network-EVM%20%2F%20Polygon-purple.svg)]()
-[![Status: Prototyping](https://img.shields.io/badge/Status-Active%20R%26D-green.svg)]()
+[![Node](https://img.shields.io/badge/Node-%E2%89%A522-339933?logo=node.js&logoColor=white)](package.json)
+[![Solidity](https://img.shields.io/badge/Solidity-0.8.20-363636?logo=solidity)](contracts/AgentRegistry.sol)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
+[![Status: Active R&D](https://img.shields.io/badge/Status-Active%20R%26D-brightgreen.svg)]()
 
-> **Decentralized trust, verification, and zero-knowledge AI orchestration protocol for secure, tamper-proof, and auditable multi-agent autonomous systems.**
+<br/>
+
+![A.E.G.I.S. Command & Telemetry Dashboard](docs/screenshots/dashboard.png)
+
+<sub>Live Command & Telemetry Center — real task queue, real digests, honest <code>placeholder-sha256</code> proof mode.</sub>
+
+</div>
 
 ---
 
-## 🌟 Overview
+## ✨ Why A.E.G.I.S.?
 
-As artificial intelligence systems become increasingly autonomous, they face a
-fundamental trust deficit: how can nodes, users, or external systems verify that
-an AI's decision or task execution hasn't been tampered with or maliciously
-intercepted?
+As AI agents become more autonomous, a hard question shows up:
 
-**Project A.E.G.I.S.** is a work-in-progress cryptographic verification layer.
-The direction is to combine zero-knowledge proofs (zk-ML), a smart-contract
-agent registry, and micro-task escrow to make multi-agent operations auditable.
-The registry and a local task pipeline exist today; see **Current status** below
-for what is real versus planned.
+> *"How do you trust an agent's output when you can't see what happened inside the box?"*
+
+**A.E.G.I.S.** is a work-in-progress trust layer for multi-agent systems. The long-term vision combines **zero-knowledge proofs**, an **on-chain agent registry**, and **verifiable task settlement** so every autonomous action can be audited without exposing private data.
+
+Today, the prototype already gives you a real, runnable foundation:
+
+| ⚡ What you can do now | 🔭 Where it's headed |
+| --- | --- |
+| Register agents and manage reputation on-chain | zk-ML proofs of inference |
+| Run an async task node with payload pruning | On-chain proof verification |
+| Inspect live telemetry in a polished dashboard | Micro-task escrow & conditional release |
+| Call simulation tools over MCP stdio | Cross-chain agent interoperability |
+| Compile a Poseidon commitment circuit | Decentralized settlement storage (IPFS/Arweave) |
+
+> **Honest by design:** the current pipeline produces a deterministic SHA-256 `simulation_hash` labeled `placeholder-sha256`. It is **not** a ZK proof and is **not** verified on-chain. The UI says so, the API says so, and the code says so.
 
 ---
 

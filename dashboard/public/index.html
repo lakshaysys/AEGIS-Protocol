@@ -1,89 +1,515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project A.E.G.I.S. | Command &amp; Telemetry Center</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
-        .container { max-width: 1000px; margin: 0 auto; }
-        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 16px; margin-bottom: 24px; flex-wrap: wrap; gap: 8px; }
-        h1 { margin: 0; font-size: 24px; color: #818cf8; }
-        .badge { background: #312e81; color: #c7d2fe; padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
-        .warning { color: #fbbf24; font-size: 12px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
-        .card h3 { margin-top: 0; color: #38bdf8; font-size: 18px; }
-        pre { background: #0f172a; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; color: #34d399; }
-        .btn { background: #4f46e5; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
-        .btn:hover { background: #4338ca; }
-        .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project A.E.G.I.S. | Command &amp; Telemetry Center</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --panel: #0f1629;
+      --panel-2: #141d33;
+      --border: #22304d;
+      --text: #e6edf7;
+      --muted: #8ea0bf;
+      --indigo: #818cf8;
+      --cyan: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --shadow: 0 18px 50px rgba(2, 6, 23, .55);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(99, 102, 241, .22), transparent 60%),
+        radial-gradient(700px 420px at 95% 0%, rgba(56, 189, 248, .14), transparent 55%),
+        var(--bg);
+      padding: 28px 24px 40px;
+    }
+
+    .app { max-width: 1240px; margin: 0 auto; }
+
+    /* Top bar */
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; flex-wrap: wrap; margin-bottom: 26px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #4f46e5, #2563eb);
+      box-shadow: 0 8px 24px rgba(79, 70, 229, .45), inset 0 1px 0 rgba(255,255,255,.25);
+    }
+    .brand h1 { margin: 0; font-size: 25px; letter-spacing: .14em; font-weight: 750; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; letter-spacing: .05em; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(15, 22, 41, .8);
+      font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.online { background: var(--green); box-shadow: 0 0 0 4px rgba(52, 211, 153, .14); }
+    .dot.warn { background: var(--amber); box-shadow: 0 0 0 4px rgba(251, 191, 36, .13); }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--border); border-radius: 20px;
+      background:
+        linear-gradient(120deg, rgba(79,70,229,.18), rgba(56,189,248,.06) 55%, transparent),
+        var(--panel);
+      padding: 26px 28px; margin-bottom: 22px; box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 260px; height: 260px; right: -60px; top: -110px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(129,140,248,.22), transparent 70%);
+    }
+    .eyebrow { color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .hero h2 { margin: 9px 0 8px; font-size: 27px; font-weight: 700; letter-spacing: -.02em; }
+    .hero p { margin: 0; color: var(--muted); max-width: 720px; line-height: 1.6; font-size: 14px; }
+    .notice {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 16px;
+      padding: 9px 13px; border-radius: 10px;
+      background: rgba(251, 191, 36, .09); border: 1px solid rgba(251, 191, 36, .28);
+      color: #fcd34d; font-size: 12px;
+    }
+
+    /* Stat cards */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .stat {
+      border: 1px solid var(--border); border-radius: 16px; background: var(--panel);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .stat-top { display: flex; align-items: center; justify-content: space-between; }
+    .stat-label { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .stat-icon {
+      width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+      background: rgba(129, 140, 248, .12); color: var(--indigo); font-size: 15px;
+    }
+    .stat-value { font-size: 30px; font-weight: 750; margin-top: 10px; letter-spacing: -.03em; }
+    .stat-hint { font-size: 11px; color: #64748b; margin-top: 3px; }
+    .stat.ok .stat-value { color: var(--green); }
+    .stat.warn .stat-value { color: var(--amber); }
+    .stat.bad .stat-value { color: var(--red); }
+
+    /* Main grid */
+    .grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+    .card {
+      border: 1px solid var(--border); border-radius: 18px;
+      background: var(--panel); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 18px 20px; border-bottom: 1px solid var(--border); background: rgba(20, 29, 51, .55);
+    }
+    .card-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
+    .card-head span { color: var(--muted); font-size: 11px; }
+    .card-body { padding: 20px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 10px; padding: 10px 15px;
+      background: linear-gradient(135deg, #4f46e5, #2563eb); color: #fff;
+      font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, .3); transition: transform .15s, filter .15s;
+    }
+    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: .55; cursor: wait; transform: none; }
+    .btn.ghost {
+      background: rgba(148, 163, 184, .1); color: var(--text);
+      border: 1px solid var(--border); box-shadow: none;
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th {
+      text-align: left; padding: 10px 12px; color: var(--muted);
+      font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 13px 12px; border-bottom: 1px solid rgba(34, 48, 77, .55); vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(129, 140, 248, .05); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
+    .hash { color: #a5b4fc; cursor: help; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px;
+      border-radius: 999px; font-size: 10px; font-weight: 750; letter-spacing: .06em;
+      border: 1px solid transparent;
+    }
+    .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .chip.settled { color: var(--green); background: rgba(52, 211, 153, .1); border-color: rgba(52, 211, 153, .25); }
+    .chip.processing { color: var(--amber); background: rgba(251, 191, 36, .1); border-color: rgba(251, 191, 36, .25); }
+    .chip.failed { color: var(--red); background: rgba(248, 113, 113, .1); border-color: rgba(248, 113, 113, .25); }
+    .empty { padding: 34px 12px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* Form */
+    label { display: block; color: var(--muted); font-size: 11px; font-weight: 650; margin-bottom: 7px; }
+    input, textarea {
+      width: 100%; color: var(--text); background: #0a1122;
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 12px; font: inherit; font-size: 12px; outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(129, 140, 248, .14); }
+    textarea { min-height: 96px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .field { margin-bottom: 15px; }
+    .actions { display: flex; gap: 9px; flex-wrap: wrap; }
+    .result {
+      margin-top: 18px; padding: 14px; border-radius: 12px;
+      background: #0a1122; border: 1px solid var(--border);
+    }
+    .result-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .result-head strong { font-size: 12px; }
+    .result pre {
+      margin: 0; white-space: pre-wrap; word-break: break-all;
+      color: #a5b4fc; font-size: 11px; line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .fine { color: #64748b; font-size: 11px; line-height: 1.5; margin-top: 10px; }
+
+    /* Component strip + footer */
+    .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .strip-item {
+      display: flex; align-items: center; gap: 10px; padding: 13px 15px;
+      border: 1px solid var(--border); border-radius: 13px;
+      background: rgba(15, 22, 41, .7);
+    }
+    .strip-item .dot { flex: 0 0 auto; }
+    .strip-item div { min-width: 0; }
+    .strip-item strong { display: block; font-size: 11px; }
+    .strip-item small { color: var(--muted); font-size: 10px; }
+    footer {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-top: 22px; color: #64748b; font-size: 11px;
+    }
+    footer a { color: var(--indigo); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed; right: 22px; bottom: 22px; max-width: 340px;
+      padding: 12px 16px; border-radius: 12px; font-size: 12px;
+      background: #141d33; border: 1px solid var(--border); box-shadow: var(--shadow);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: .25s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      body { padding: 18px 14px 32px; }
+      .stats, .strip { grid-template-columns: 1fr; }
+      .hero { padding: 20px; }
+      .hero h2 { font-size: 22px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🛡️ Project A.E.G.I.S.</h1>
-            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="badge">Decentralized Trust &amp; zk-ML Protocol</span>
-                <span class="warning">Proof mode: placeholder-sha256 (not a ZK proof)</span>
-            </div>
-        </header>
-
-        <div class="grid">
-            <div class="card">
-                <h3>Live Agent Telemetry</h3>
-                <p>Task queue status and payload-pruning results from the local SQLite store.</p>
-                <div class="row">
-                    <button class="btn" onclick="fetchTelemetry()">Refresh Telemetry</button>
-                </div>
-                <pre id="telemetry-output">Loading node data...</pre>
-            </div>
-
-            <div class="card">
-                <h3>Task Simulator</h3>
-                <p>Submits a task and returns its deterministic placeholder digest. No ZK proof is generated.</p>
-                <div class="row">
-                    <button class="btn" onclick="simulateTask()">Simulate Task</button>
-                </div>
-                <pre id="simulation-output">Awaiting simulation trigger...</pre>
-            </div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 4.5 5.6v5.7c0 4.7 3.1 8.7 7.5 10.2 4.4-1.5 7.5-5.5 7.5-10.2V5.6L12 2.5Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
         </div>
-    </div>
+        <div>
+          <h1>A.E.G.I.S.</h1>
+          <p>Autonomous Encryption &amp; Governance Infrastructure for Systems</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill"><span class="dot" id="health-dot"></span><span id="health-text">Connecting...</span></span>
+        <span class="pill">Protocol v0.1.0</span>
+      </div>
+    </header>
 
-    <script>
-        async function fetchTelemetry() {
-            const output = document.getElementById('telemetry-output');
-            try {
-                const res = await fetch('/api/v1/telemetry');
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data = await res.json();
-                output.textContent = JSON.stringify(data, null, 2);
-            } catch (err) {
-                output.textContent = `Telemetry unavailable: ${err.message}`;
-            }
+    <section class="hero">
+      <div class="eyebrow">Decentralized trust operations</div>
+      <h2>Command &amp; Telemetry Center</h2>
+      <p>Live view of the local agent task queue, payload-pruning results and the deterministic digest produced for each simulated task. The on-chain registry and the local node are developed independently in this prototype.</p>
+      <div class="notice">⚠ Proof mode: <strong id="hero-proof-mode">placeholder-sha256</strong> — hashes shown here are simulations, not zero-knowledge proofs.</div>
+    </section>
+
+    <section class="stats" aria-label="Summary statistics">
+      <div class="stat ok">
+        <div class="stat-top"><span class="stat-label">Settled tasks</span><span class="stat-icon">✓</span></div>
+        <div class="stat-value" id="stat-settled">—</div>
+        <div class="stat-hint">payload pruned, digest retained</div>
+      </div>
+      <div class="stat warn">
+        <div class="stat-top"><span class="stat-label">Processing</span><span class="stat-icon">◷</span></div>
+        <div class="stat-value" id="stat-processing">—</div>
+        <div class="stat-hint">tasks awaiting settlement</div>
+      </div>
+      <div class="stat bad">
+        <div class="stat-top"><span class="stat-label">Failed</span><span class="stat-icon">!</span></div>
+        <div class="stat-value" id="stat-failed">—</div>
+        <div class="stat-hint">requires operator attention</div>
+      </div>
+      <div class="stat">
+        <div class="stat-top"><span class="stat-label">Active nodes</span><span class="stat-icon">◆</span></div>
+        <div class="stat-value" id="stat-nodes">—</div>
+        <div class="stat-hint">reported by telemetry API</div>
+      </div>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card-head">
+          <h3>Live task telemetry</h3>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span id="last-updated">never refreshed</span>
+            <button class="btn ghost" onclick="refreshAll()">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Task ID</th><th>Status</th><th>Simulation hash</th><th>Updated</th></tr>
+              </thead>
+              <tbody id="task-rows">
+                <tr><td colspan="4" class="empty">Loading telemetry...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">Only the final digest and status are retained after settlement. Raw payloads are pruned locally.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h3>Task simulator</h3><span>1 request</span></div>
+        <div class="card-body">
+          <div class="field">
+            <label for="task-id">Task ID</label>
+            <input id="task-id" placeholder="demo_task_001" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="payload">Payload (JSON)</label>
+            <textarea id="payload" spellcheck="false">{"agent": "Dashboard_Demo", "action": "execute_inference"}</textarea>
+          </div>
+          <div class="actions">
+            <button class="btn" id="simulate-btn" onclick="simulateTask()">▶ Run simulation</button>
+            <button class="btn ghost" onclick="resetForm()">Reset</button>
+          </div>
+          <div class="result" id="result" hidden>
+            <div class="result-head"><strong>Result</strong><span id="result-chip"></span></div>
+            <pre id="result-json"></pre>
+            <div class="fine">This is a deterministic SHA-256 placeholder, not a proof of execution.</div>
+          </div>
+          <p class="fine">The same digest is produced by the Python task node and the MCP server for identical payloads.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="strip" aria-label="Component status">
+      <div class="strip-item"><span class="dot online"></span><div><strong>Agent Registry</strong><small>Solidity · local tests</small></div></div>
+      <div class="strip-item"><span class="dot online"></span><div><strong>Task Node</strong><small>asyncio · SQLite</small></div></div>
+      <div class="strip-item"><span class="dot online"></span><div><strong>MCP Server</strong><small>JSON-RPC stdio</small></div></div>
+      <div class="strip-item"><span class="dot warn"></span><div><strong>zk-ML / Escrow</strong><small>roadmap · not active</small></div></div>
+    </section>
+
+    <footer>
+      <span>© Project A.E.G.I.S. · Prototype build</span>
+      <span><a href="https://github.com/lakshaysys/AEGIS-Protocol">Repository</a> · <a href="docs/USER_MANUAL.md">User manual</a> · <a href="docs/COMPONENTS.md">Components</a></span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const state = { tasks: [], health: null, activeNodes: 0 };
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(message) {
+      const toast = $('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function shortHash(hash) {
+      if (!hash) return '—';
+      return `${hash.slice(0, 12)}…${hash.slice(-6)}`;
+    }
+
+    function statusClass(status) {
+      if (status === 'SETTLED') return 'settled';
+      if (status === 'PROCESSING') return 'processing';
+      return 'failed';
+    }
+
+    function formatTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? iso : d.toLocaleTimeString();
+    }
+
+    function renderStats() {
+      const tasks = state.tasks;
+      $('stat-settled').textContent = tasks.filter(t => t.status === 'SETTLED').length;
+      $('stat-processing').textContent = tasks.filter(t => t.status === 'PROCESSING').length;
+      $('stat-failed').textContent = tasks.filter(t => t.status === 'FAILED').length;
+      $('stat-nodes').textContent = state.activeNodes;
+    }
+
+    function renderTable() {
+      const tbody = $('task-rows');
+      tbody.replaceChildren();
+      if (!state.tasks.length) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
+        cell.colSpan = 4;
+        cell.className = 'empty';
+        cell.textContent = 'No tasks yet. Run the node or use the simulator to create one.';
+        row.appendChild(cell);
+        tbody.appendChild(row);
+        return;
+      }
+      for (const task of state.tasks) {
+        const row = document.createElement('tr');
+
+        const idCell = document.createElement('td');
+        idCell.className = 'mono';
+        idCell.textContent = task.task_id;
+        row.appendChild(idCell);
+
+        const statusCell = document.createElement('td');
+        const chip = document.createElement('span');
+        chip.className = `chip ${statusClass(task.status)}`;
+        chip.textContent = task.status;
+        statusCell.appendChild(chip);
+        row.appendChild(statusCell);
+
+        const hashCell = document.createElement('td');
+        const hash = document.createElement('span');
+        hash.className = 'mono hash';
+        hash.textContent = shortHash(task.simulation_hash);
+        hash.title = task.simulation_hash || 'no digest';
+        hashCell.appendChild(hash);
+        row.appendChild(hashCell);
+
+        const timeCell = document.createElement('td');
+        timeCell.textContent = formatTime(task.updated_at);
+        row.appendChild(timeCell);
+
+        tbody.appendChild(row);
+      }
+    }
+
+    function renderHealth() {
+      const h = state.health;
+      const dot = $('health-dot');
+      const text = $('health-text');
+      if (!h) {
+        dot.className = 'dot warn';
+        text.textContent = 'Offline';
+        return;
+      }
+      dot.className = 'dot online';
+      text.textContent = 'System online';
+      $('hero-proof-mode').textContent = h.proof_mode || 'unknown';
+    }
+
+    async function refreshAll() {
+      try {
+        const [healthRes, telemetryRes] = await Promise.all([
+          fetch('/api/v1/health'),
+          fetch('/api/v1/telemetry')
+        ]);
+        if (!healthRes.ok || !telemetryRes.ok) throw new Error(`HTTP ${healthRes.status}/${telemetryRes.status}`);
+        state.health = await healthRes.json();
+        const telemetry = await telemetryRes.json();
+        state.tasks = telemetry.tasks || [];
+        renderHealth();
+        renderStats();
+        renderTable();
+        $('last-updated').textContent = `updated ${formatTime(new Date().toISOString())}`;
+      } catch (err) {
+        renderHealth();
+        showToast(`Telemetry unavailable: ${err.message}`);
+      }
+    }
+
+    function defaultTaskId() {
+      return `demo_${Date.now().toString(36)}`;
+    }
+
+    function resetForm() {
+      $('task-id').value = defaultTaskId();
+      $('payload').value = '{"agent": "Dashboard_Demo", "action": "execute_inference"}';
+      $('result').hidden = true;
+    }
+
+    async function simulateTask() {
+      const btn = $('simulate-btn');
+      let payload;
+      try {
+        payload = JSON.parse($('payload').value);
+        if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) {
+          throw new Error('payload must be a JSON object');
         }
+      } catch (err) {
+        showToast(`Invalid payload: ${err.message}`);
+        return;
+      }
+      const taskId = $('task-id').value.trim() || defaultTaskId();
 
-        async function simulateTask() {
-            const output = document.getElementById('simulation-output');
-            try {
-                const res = await fetch('/api/v1/tasks/simulate', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        task_id: `demo_${Date.now()}`,
-                        payload: { agent: 'Dashboard_Demo', action: 'execute_inference' }
-                    })
-                });
-                const data = await res.json();
-                output.textContent = JSON.stringify(data, null, 2);
-                if (res.ok) await fetchTelemetry();
-            } catch (err) {
-                output.textContent = `Simulation failed: ${err.message}`;
-            }
-        }
+      btn.disabled = true;
+      btn.textContent = 'Running...';
+      try {
+        const res = await fetch('/api/v1/tasks/simulate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ task_id: taskId, payload })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
-        fetchTelemetry();
-    </script>
+        $('result').hidden = false;
+        $('result-json').textContent = JSON.stringify(data, null, 2);
+        const chip = $('result-chip');
+        chip.className = 'chip settled';
+        chip.textContent = data.status;
+        await refreshAll();
+      } catch (err) {
+        showToast(`Simulation failed: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '▶ Run simulation';
+      }
+    }
+
+    resetForm();
+    refreshAll();
+    setInterval(refreshAll, 15000);
+  </script>
+</body>
+</html>
+ simulation';
+      }
+    }
+
+    resetForm();
+    refreshAll();
+    setInterval(refreshAll, 15000);
+  </script>
 </body>
 </html>
