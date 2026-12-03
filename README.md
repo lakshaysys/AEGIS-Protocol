@@ -11,6 +11,7 @@
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.20-363636?logo=solidity)](contracts/AgentRegistry.sol)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![Status: Active R&D](https://img.shields.io/badge/Status-Active%20R%26D-brightgreen.svg)]()
+[![Demo: 30 seconds](https://img.shields.io/badge/%E2%96%B6_Demo-30_seconds-6366f1.svg)](docs/assets/aegis-demo.mp4)
 
 <br/>
 
@@ -41,6 +42,28 @@ Today, the prototype already gives you a real, runnable foundation:
 | Compile a Poseidon commitment circuit | Decentralized settlement storage (IPFS/Arweave) |
 
 > **Honest by design:** the current pipeline produces a deterministic SHA-256 `simulation_hash` labeled `placeholder-sha256`. It is **not** a ZK proof and is **not** verified on-chain. The UI says so, the API says so, and the code says so.
+
+---
+
+## 🎬 See it in action
+
+<p align="center">
+  <img src="docs/assets/aegis-demo.gif" alt="A.E.G.I.S. dashboard demo — a simulated task is submitted, settled, and streamed into live telemetry" width="900" />
+</p>
+
+<p align="center">
+  <a href="docs/assets/aegis-demo.mp4"><strong>▶ Watch the full 30-second demo (MP4)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/USER_MANUAL.md">Run it yourself</a>
+</p>
+
+Thirty seconds. No smoke and mirrors: a task is submitted, hashed, settled,
+and its payload is pruned while the digest lands in live telemetry. The UI
+labels the result `placeholder-sha256` because honesty is a feature.
+
+**Why star it?** Because autonomous agents are going to need receipts — and
+this is a small, runnable foundation for that future. Built in public. Break
+it, fork it, improve it.
 
 ---
 
@@ -135,5 +158,5 @@ mcp/                JSON-RPC 2.0 stdio MCP server
 dashboard/          Express telemetry API + UI
 scripts/            Circuit compile + contract deploy helpers
 test/               Hardhat and pytest suites
-docs/               Component summary and user manual
+docs/               Component summary, user manual, screenshots and demo video
 ```
