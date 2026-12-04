@@ -11,7 +11,9 @@
 [![Solidity](https://img.shields.io/badge/Solidity-0.8.20-363636?logo=solidity)](contracts/AgentRegistry.sol)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](requirements.txt)
 [![Status: Active R&D](https://img.shields.io/badge/Status-Active%20R%26D-brightgreen.svg)]()
-[![Demo: 30 seconds](https://img.shields.io/badge/%E2%96%B6_Demo-30_seconds-6366f1.svg)](docs/assets/aegis-demo.mp4)
+[![Demo: 32 seconds](https://img.shields.io/badge/%E2%96%B6_Demo-32_seconds-6366f1.svg)](docs/assets/aegis-demo.mp4)
+[![Built by Lakshay Sherawat](https://img.shields.io/badge/Built%20by-Lakshay%20Sherawat-6366f1.svg)](https://github.com/lakshaysys)
+[![Google Developer](https://img.shields.io/badge/Google%20Developer-Lakshayofficial2728-4285F4?logo=google&logoColor=white)](https://me.developers.google.com/u/Lakshayofficial2728)
 
 <br/>
 
@@ -57,13 +59,25 @@ Today, the prototype already gives you a real, runnable foundation:
   <a href="docs/USER_MANUAL.md">Run it yourself</a>
 </p>
 
-Thirty seconds. No smoke and mirrors: a task is submitted, hashed, settled,
+Half a minute. No smoke and mirrors: a task is submitted, hashed, settled,
 and its payload is pruned while the digest lands in live telemetry. The UI
 labels the result `placeholder-sha256` because honesty is a feature.
 
 **Why star it?** Because autonomous agents are going to need receipts — and
 this is a small, runnable foundation for that future. Built in public. Break
 it, fork it, improve it.
+
+---
+
+## 👤 Author
+
+**Lakshay Sherawat** — built in public.
+
+*   **GitHub:** [`@lakshaysys`](https://github.com/lakshaysys)
+*   **Google Developer profile:** [`Lakshayofficial2728`](https://me.developers.google.com/u/Lakshayofficial2728)
+*   **Email:** [`lakshay2728@gmail.com`](mailto:lakshay2728@gmail.com)
+
+You'll also find the creator credit in the video intro, outro and watermark.
 
 ---
 
